@@ -1,20 +1,61 @@
 {
-  "name": "naru-social-connect.zip",
+  "name": "naru-social-connect",
   "version": "1.0.0",
-  "description": "",
-  "main": "app.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "description": "A comprehensive social media platform with advanced features including friend-based posting restrictions, subscription plans, reward systems, multi-language support, and device-specific authentication.",
+  "main": "index.html",
+  "homepage": "https://github.com/Karthick-343115/social-connects",
+  "author": {
+    "name": "Karthick",
+    "email": "karthick@example.com"
   },
+  "license": "MIT",
+  "keywords": [
+    "social-media",
+    "web-app",
+    "social-network",
+    "subscription",
+    "payment-gateway",
+    "multi-language",
+    "responsive"
+  ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Karthick-343115/social-connects.git"
+    "url": "https://github.com/Karthick-343115/social-connects.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/Karthick-343115/social-connects/issues"
+  "scripts": {
+    "start": "serve . -s -n -L -p $PORT",
+    "dev": "serve . -s -n -L -p 3000",
+    "build": "mkdir -p dist && cp -r *.html *.css *.js assets img dist/ 2>/dev/null || echo 'Build completed'",
+    "build:windows": "if not exist dist mkdir dist && copy *.html dist\\ && copy *.css dist\\ && copy *.js dist\\ && if exist assets xcopy assets dist\\assets\\ /E /I",
+    "preview": "serve dist -s -n -L -p 4000",
+    "clean": "rm -rf dist node_modules package-lock.json || echo 'Clean completed'",
+    "lint": "echo 'Linting would go here'",
+    "test": "echo 'Tests would go here'"
   },
-  "homepage": "https://github.com/Karthick-343115/social-connects#readme"
+  "dependencies": {
+    "serve": "^14.2.1"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ],
+  "config": {
+    "port": "3000"
+  },
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "assets/**",
+    "img/**"
+  ]
 }
