@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naru Social Connect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Authentication Modal -->
+    <div id="authModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="authTitle">Login to Naru Social Connect</h2>
+                <button class="modal-close" onclick="closeModal('authModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="authForm">
+                    <div class="form-group">
+                        <label class="form-label">Email or Username</label>
+                        <input type="text" id="authInput" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" id="authPassword" class="form-control" required>
+                    </div>
+                    <div class="form-group" id="confirmPasswordGroup" style="display: none;">
+                        <label class="form-label">Confirm Password</label>
+                        <input type="password" id="confirmPassword" class="form-control">
+                    </div>
+                    <div class="form-group" id="phoneGroup" style="display: none;">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" id="authPhone" class="form-control">
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width" id="authSubmit">Login</button>
+                </form>
+                <div class="auth-links">
+                    <a href="#" onclick="toggleAuthMode()">Need an account? Sign up</a>
+                    <a href="#" onclick="showForgotPassword()">Forgot Password?</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotPasswordModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Reset Password</h2>
+                <button class="modal-close" onclick="closeModal('forgotPasswordModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="forgotPasswordForm">
+                    <div class="form-group">
+                        <label class="form-label">Email or Phone</label>
+                        <input type="text" id="resetInput" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Send Reset Code</button>
+                    <button type="button" class="btn btn--secondary btn--full-width" onclick="generateRandomPassword()">Generate Random Password</button>
+                </form>
+                <div id="resetResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- OTP Verification Modal -->
+    <div id="otpModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Enter OTP</h2>
+                <button class="modal-close" onclick="closeModal('otpModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="otpForm">
+                    <div class="form-group">
+                        <label class="form-label">Enter 6-digit OTP</label>
+                        <input type="text" id="otpInput" class="form-control" maxlength="6" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Verify OTP</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Post Creation Modal -->
+    <div id="postModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Post</h2>
+                <button class="modal-close" onclick="closeModal('postModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="postForm">
+                    <div class="form-group">
+                        <label class="form-label">What's on your mind?</label>
+                        <textarea id="postContent" class="form-control" rows="4" placeholder="Share your thoughts..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Attach Media (Optional)</label>
+                        <input type="file" id="postMedia" class="form-control" accept="image/*,video/*">
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Share Post</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Question Modal -->
+    <div id="questionModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Ask a Question</h2>
+                <button class="modal-close" onclick="closeModal('questionModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="questionForm">
+                    <div class="form-group">
+                        <label class="form-label">Question Title</label>
+                        <input type="text" id="questionTitle" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Question Details</label>
+                        <textarea id="questionContent" class="form-control" rows="6" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Post Question</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Point Transfer Modal -->
+    <div id="transferModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Transfer Points</h2>
+                <button class="modal-close" onclick="closeModal('transferModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="transferForm">
+                    <div class="form-group">
+                        <label class="form-label">Search User</label>
+                        <input type="text" id="transferSearch" class="form-control" placeholder="Enter username">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Points to Transfer</label>
+                        <input type="number" id="transferAmount" class="form-control" min="1" required>
+                    </div>
+                    <div class="transfer-info">
+                        <p>Your current points: <span id="currentPoints">0</span></p>
+                        <p>Minimum 10 points required to transfer</p>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Transfer Points</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app" class="hidden">
+        <!-- Navigation Header -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <h1>Naru Social Connect</h1>
+                </div>
+                <div class="nav-menu">
+                    <button class="nav-item" onclick="showSection('feed')">Home</button>
+                    <button class="nav-item" onclick="showSection('questions')">Q&A</button>
+                    <button class="nav-item" onclick="showSection('profile')">Profile</button>
+                    <button class="nav-item" onclick="showSection('subscription')">Plans</button>
+                    <div class="nav-dropdown">
+                        <button class="nav-item dropdown-toggle">Settings</button>
+                        <div class="dropdown-menu">
+                            <button onclick="showLanguageSettings()">Language</button>
+                            <button onclick="showLoginHistory()">Login History</button>
+                            <button onclick="logout()">Logout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- User Stats Bar -->
+        <div class="stats-bar">
+            <div class="container">
+                <div class="stats-container">
+                    <div class="stat">
+                        <span class="stat-label">Points:</span>
+                        <span class="stat-value" id="userPoints">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Friends:</span>
+                        <span class="stat-value" id="friendCount">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Posts Today:</span>
+                        <span class="stat-value" id="postsToday">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Plan:</span>
+                        <span class="stat-value" id="userPlan">Free</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Feed Section -->
+            <section id="feedSection" class="content-section">
+                <div class="container">
+                    <div class="feed-header">
+                        <h2>Social Feed</h2>
+                        <button class="btn btn--primary" onclick="openCreatePost()" id="createPostBtn">Create Post</button>
+                    </div>
+                    <div id="postFeed" class="post-feed">
+                        <!-- Posts will be dynamically loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Questions Section -->
+            <section id="questionsSection" class="content-section hidden">
+                <div class="container">
+                    <div class="questions-header">
+                        <h2>Q&A Forum</h2>
+                        <button class="btn btn--primary" onclick="openCreateQuestion()" id="createQuestionBtn">Ask Question</button>
+                    </div>
+                    <div id="questionFeed" class="question-feed">
+                        <!-- Questions will be dynamically loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profileSection" class="content-section hidden">
+                <div class="container">
+                    <div class="profile-container">
+                        <div class="profile-header">
+                            <img id="profilePicture" src="https://via.placeholder.com/150" alt="Profile" class="profile-avatar">
+                            <div class="profile-info">
+                                <h2 id="profileUsername">Username</h2>
+                                <p id="profileEmail">email@example.com</p>
+                                <div class="profile-stats">
+                                    <div class="profile-stat">
+                                        <strong id="profilePoints">0</strong>
+                                        <span>Points</span>
+                                    </div>
+                                    <div class="profile-stat">
+                                        <strong id="profileFriends">0</strong>
+                                        <span>Friends</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn--secondary" onclick="showTransferModal()">Transfer Points</button>
+                            </div>
+                        </div>
+                        <div class="profile-sections">
+                            <div class="profile-section">
+                                <h3>Recent Activity</h3>
+                                <div id="recentActivity"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Subscription Section -->
+            <section id="subscriptionSection" class="content-section hidden">
+                <div class="container">
+                    <h2>Subscription Plans</h2>
+                    <div class="plans-container">
+                        <div class="plan-card">
+                            <h3>Free</h3>
+                            <div class="plan-price">₹0<span>/month</span></div>
+                            <ul class="plan-features">
+                                <li>1 question per day</li>
+                                <li>Basic posting</li>
+                                <li>Standard support</li>
+                            </ul>
+                            <button class="btn btn--outline" disabled>Current Plan</button>
+                        </div>
+                        <div class="plan-card">
+                            <h3>Bronze</h3>
+                            <div class="plan-price">₹100<span>/month</span></div>
+                            <ul class="plan-features">
+                                <li>5 questions per day</li>
+                                <li>Enhanced posting</li>
+                                <li>Priority support</li>
+                            </ul>
+                            <button class="btn btn--primary" onclick="subscribeToPlan('bronze', 100)">Subscribe</button>
+                        </div>
+                        <div class="plan-card popular">
+                            <h3>Silver</h3>
+                            <div class="plan-price">₹300<span>/month</span></div>
+                            <ul class="plan-features">
+                                <li>10 questions per day</li>
+                                <li>Advanced posting</li>
+                                <li>Premium support</li>
+                                <li>Analytics</li>
+                            </ul>
+                            <button class="btn btn--primary" onclick="subscribeToPlan('silver', 300)">Subscribe</button>
+                        </div>
+                        <div class="plan-card">
+                            <h3>Gold</h3>
+                            <div class="plan-price">₹1000<span>/month</span></div>
+                            <ul class="plan-features">
+                                <li>Unlimited questions</li>
+                                <li>Premium features</li>
+                                <li>24/7 support</li>
+                                <li>Advanced analytics</li>
+                            </ul>
+                            <button class="btn btn--primary" onclick="subscribeToPlan('gold', 1000)">Subscribe</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Welcome Screen -->
+    <div id="welcomeScreen">
+        <div class="welcome-container">
+            <div class="welcome-content">
+                <h1>Welcome to Naru Social Connect</h1>
+                <p>Connect with friends, share your thoughts, and engage in meaningful discussions.</p>
+                <div class="welcome-actions">
+                    <button class="btn btn--primary btn--lg" onclick="showAuthModal('login')">Login</button>
+                    <button class="btn btn--secondary btn--lg" onclick="showAuthModal('register')">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Language Settings Modal -->
+    <div id="languageModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Language Settings</h2>
+                <button class="modal-close" onclick="closeModal('languageModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="language-options">
+                    <button class="language-btn" data-lang="en">English</button>
+                    <button class="language-btn" data-lang="es">Spanish</button>
+                    <button class="language-btn" data-lang="hi">Hindi</button>
+                    <button class="language-btn" data-lang="pt">Portuguese</button>
+                    <button class="language-btn" data-lang="zh">Chinese</button>
+                    <button class="language-btn" data-lang="fr">French</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login History Modal -->
+    <div id="loginHistoryModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Login History</h2>
+                <button class="modal-close" onclick="closeModal('loginHistoryModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="loginHistoryList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
